@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<title>Έλαιον Ραμνούς | Ενημερωτικό για επαγγελματίες</title>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500&family=Noto+Serif+Display:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#E6DFD1;--stone-2:#D8CFBD;--ink:#191614;--terra:#A9502F;--olive:#5D6240;--ivory:#FAF7F0;
+  --serif:"Noto Serif Display",Georgia,serif;--sans:"Fira Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#777;font-family:var(--sans);font-weight:300;color:var(--ink);line-height:1.5;font-size:10pt}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--stone);overflow:hidden;position:relative;
+  box-shadow:0 0 12px rgba(0,0,0,.4);display:flex;flex-direction:column}
+@media print{body{background:none}.page{margin:0;box-shadow:none}}
+
+.top{background:var(--ink);color:var(--ivory);text-align:center;padding:9mm 14mm 7mm}
+.top .brand{font:400 22pt var(--serif);letter-spacing:.28em}
+.top .sub{font:400 8pt var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-top:2mm}
+
+.hero{display:grid;grid-template-columns:62mm 1fr;gap:10mm;padding:10mm 14mm 6mm;align-items:center}
+.bottle{background:#fff;height:92mm;display:grid;place-items:center}
+.bottle img{height:86mm;width:auto}
+.hero h1{font:300 24pt/1.12 var(--serif);margin-bottom:4mm}
+.hero p{margin-bottom:3mm;font-size:10pt}
+.hero .ph{font-size:9pt;opacity:.75}
+
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0 14mm;border-top:.4mm solid var(--terra);border-bottom:.4mm solid var(--terra)}
+.facts div{padding:3.5mm 2mm;text-align:center;border-right:.2mm solid rgba(25,22,20,.25)}
+.facts div:last-child{border:0}
+.facts strong{display:block;font:400 15pt var(--serif);color:var(--terra)}
+.facts span{font:500 6.5pt var(--sans);letter-spacing:.14em;text-transform:uppercase}
+
+h2.s{font:500 8pt var(--sans);letter-spacing:.28em;text-transform:uppercase;margin-bottom:3mm}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10mm;padding:7mm 14mm 0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.three div{border-top:.5mm solid var(--terra);padding-top:2mm;font-size:8.5pt}
+.three b{display:block;font:500 8.5pt var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1mm}
+
+table{width:100%;border-collapse:collapse;font-size:8.5pt}
+td,th{text-align:left;padding:1.4mm 1mm;border-bottom:.2mm solid rgba(25,22,20,.25)}
+th{font:500 7pt var(--sans);letter-spacing:.12em;text-transform:uppercase}
+td:nth-child(2){font-family:var(--serif);color:var(--terra)}
+.small{font-size:7.5pt;opacity:.7;margin-top:1.5mm}
+
+.steps{list-style:none;counter-reset:n;font-size:9pt}
+.steps li{counter-increment:n;position:relative;padding-left:8mm;margin-bottom:2.2mm}
+.steps li::before{content:counter(n);position:absolute;left:0;top:0;width:5.5mm;height:5.5mm;border:.3mm solid var(--terra);
+  border-radius:50%;text-align:center;font:400 8pt/5mm var(--serif);color:var(--terra)}
+
+.foot{margin-top:auto;background:var(--ink);color:var(--ivory);display:grid;grid-template-columns:1fr auto;gap:8mm;
+  align-items:center;padding:7mm 14mm}
+.foot h3{font:400 14pt var(--serif);margin-bottom:2mm}
+.foot p{font-size:9pt;line-height:1.6}
+.qr{width:26mm;height:26mm;border:.3mm dashed #aaa;display:grid;place-items:center;text-align:center;font-size:6.5pt;color:#bbb;padding:2mm}
+.legal{background:var(--ink);color:rgba(250,247,240,.55);font-size:6.5pt;text-align:center;padding:0 14mm 4mm;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="brand">ΕΛΑΙΟΝ ΡΑΜΝΟΥΣ</div>
+    <div class="sub">Ελαιόλαδο από το Γραμματικό Αττικής</div>
+  </div>
+
+  <div class="hero">
+    <div class="bottle"><img src="bottle.png" alt="Έλαιον Ραμνούς 500 ml"></div>
+    <div>
+      <h1>Το λάδι του τόπου, στο τραπέζι της φιλοξενίας σας</h1>
+      <p>Ο Ραμνούς ήταν αρχαίος αττικός δήμος, με ιερό της Νέμεσης, θεάς του μέτρου. Από τον τόπο αυτό πήρε το όνομά του το λάδι μας, και από την αττική αγγειογραφία το σχέδιο του μπουκαλιού.</p>
+      <p>Προέρχεται από οικογενειακούς ελαιώνες 40 ετών στο Γραμματικό, και κάθε παρτίδα συνοδεύεται από εργαστηριακή ανάλυση.</p>
+      <p class="ph">[Προαιρετικά: μία πρόταση για τη γεύση, μετά τη νέα ανάλυση και οργανοληπτική αξιολόγηση.]</p>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><strong>1980–84</strong><span>Έτη φύτευσης</span></div>
+    <div><strong>[ΧΧΧ]</strong><span>Ελαιόδεντρα</span></div>
+    <div><strong>4</strong><span>Ποικιλίες</span></div>
+    <div><strong>2026</strong><span>Σοδειά</span></div>
+  </div>
+
+  <div class="row">
+    <div>
+      <h2 class="s">Ποικιλίες και τόπος</h2>
+      <p style="font-size:9pt">Μεγαρίτικη · Μανάκι · Αμφίσσης · Λαδοελιά.<br>
+      Πεδινά και λοφώδη τμήματα, στα ~300 μ. υψόμετρο, περίπου 3 χλμ. από τη θάλασσα.</p>
+      <p class="small">[Συμπληρώστε τρόπο συγκομιδής και σύνθλιψης.]</p>
+    </div>
+    <div>
+      <h2 class="s">Ανάλυση σοδειάς 2026</h2>
+      <table>
+        <tr><th>Παράμετρος</th><th>Αποτέλεσμα</th></tr>
+        <tr><td>Οξύτητα (%)</td><td>[ΧΧ]</td></tr>
+        <tr><td>Υπεροξείδια (meq O₂/kg)</td><td>[ΧΧ]</td></tr>
+        <tr><td>Συνολικές φαινόλες (mg/kg)</td><td>[ΧΧΧ]</td></tr>
+        <tr><td>Οργανοληπτική αξιολόγηση</td><td>[ΧΧ]</td></tr>
+      </table>
+      <p class="small">Εργαστήριο: [όνομα] · Παρτίδα: [κωδικός]</p>
+    </div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr">
+    <div>
+      <h2 class="s">Τι προσφέρουμε στην επιχείρησή σας</h2>
+      <div class="three">
+        <div><b>Ιστορία για τον πελάτη σας</b>Ένας αρχαίος δήμος και μια θεά του μέτρου, για το μενού και για τη συζήτηση στο τραπέζι.</div>
+        <div><b>Ιχνηλασιμότητα</b>Ελαιώνας, παρτίδα και ανάλυση ανά σοδειά. [QR στην ετικέτα: προς υλοποίηση.]</div>
+        <div><b>Συσκευασίες και τιμολόγηση</b>[Μεγέθη και τιμές χονδρικής: θα οριστούν μετά τις επισκέψεις.] Τιμολόγιο και παράδοση στην περιοχή.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row" style="grid-template-columns:1fr">
+    <div>
+      <h2 class="s">Πώς ξεκινάμε</h2>
+      <ol class="steps">
+        <li><b>Γευστική δοκιμή.</b> Δείγμα στον χώρο σας, χωρίς δέσμευση.</li>
+        <li><b>Κράτηση σοδειάς.</b> Η παραγωγή είναι περιορισμένη. Δηλώνετε την ποσότητα που χρειάζεστε και η παράδοση γίνεται με σειρά αιτήσεων.</li>
+        <li><b>Παράδοση και ένδειξη.</b> Παραλαβή του λαδιού και αυτοκόλλητο «Σερβίρουμε Έλαιον Ραμνούς» για την είσοδο ή το μενού.</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <h3>Ας το δοκιμάσουμε μαζί</h3>
+      <p>[Ονοματεπώνυμο]<br>
+      Τ: [τηλέφωνο] · E: [email]<br>
+      [domain, π.χ. elaionramnous.gr]<br>
+      Γραμματικό, Ανατολική Αττική</p>
+    </div>
+    <div class="qr">[QR προς το site]</div>
+  </div>
+  <div class="legal">[Επωνυμία εταιρείας · ΑΦΜ · ΔΟΥ · Αρ. ΓΕΜΗ] · Οι ενδείξεις και τα στοιχεία ανάλυσης αναφέρονται στην τρέχουσα σοδειά.</div>
+
+</div>
+</body>
+</html>
