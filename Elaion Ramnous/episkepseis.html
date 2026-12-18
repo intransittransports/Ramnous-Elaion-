@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Καταγραφή επισκέψεων | Έλαιον Ραμνούς</title>
+<style>
+:root{--stone:#E6DFD1;--stone-2:#D8CFBD;--ink:#191614;--terra:#A9502F;--olive:#5D6240;--ivory:#FAF7F0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--stone);color:var(--ink);padding-bottom:90px}
+header{background:var(--ink);color:var(--ivory);padding:12px 16px 0;position:sticky;top:0;z-index:10}
+header h1{font:500 14px Georgia,serif;letter-spacing:.2em;text-transform:uppercase}
+nav{display:flex;margin-top:8px}
+nav button{flex:1;padding:11px 2px;background:none;color:var(--ivory);border:0;border-bottom:3px solid transparent;font:inherit;font-size:14px;cursor:pointer;opacity:.7}
+nav button.on{border-color:var(--terra);opacity:1;font-weight:600}
+main{max-width:720px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+h2{font:500 13px Georgia,serif;letter-spacing:.22em;text-transform:uppercase;color:var(--terra);margin:28px 0 8px;padding-top:14px;border-top:1px solid rgba(25,22,20,.2)}
+h2:first-child{border:0;margin-top:0;padding-top:0}
+.field{margin-bottom:14px}
+.lb{font-size:13px;font-weight:600;margin-bottom:4px}
+input[type=text],input[type=tel],input[type=email],input[type=number],input[type=date],select,textarea,input[data-k]{
+  width:100%;padding:12px;font:inherit;border:1px solid rgba(25,22,20,.35);background:var(--ivory);color:var(--ink);border-radius:4px}
+textarea{min-height:90px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0}
+.chip span{display:block;padding:9px 14px;border:1px solid rgba(25,22,20,.35);border-radius:22px;background:var(--ivory);font-size:14px;cursor:pointer}
+.chip input:checked+span{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.chip input:focus-visible+span{outline:2px solid var(--terra)}
+.bar-save{position:fixed;left:0;right:0;bottom:0;background:var(--ivory);border-top:1px solid rgba(25,22,20,.25);padding:10px 16px;display:flex;gap:10px;justify-content:center;z-index:10}
+.btn{padding:12px 20px;font:600 15px inherit;font-family:inherit;border:0;background:var(--ink);color:var(--ivory);border-radius:4px;cursor:pointer}
+.btn.alt{background:var(--stone-2);color:var(--ink)}
+.btn.red{background:#8b2b1c}
+.btn.sm{padding:8px 12px;font-size:13px}
+.item{background:var(--ivory);padding:12px 14px;margin-bottom:10px;border-left:4px solid var(--terra);cursor:pointer;position:relative}
+.item b{font-size:16px}
+.item small{display:block;opacity:.75}
+.item .del{position:absolute;right:8px;top:8px;background:none;border:0;font-size:20px;cursor:pointer;color:#8b2b1c;padding:4px 8px}
+.pill{display:inline-block;background:var(--olive);color:var(--ivory);font-size:12px;padding:1px 9px;border-radius:12px;margin-right:6px}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools input,.tools select{flex:1}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.kpi{background:var(--ivory);padding:12px;text-align:center}
+.kpi strong{display:block;font:400 24px Georgia,serif;color:var(--terra)}
+.kpi span{font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.box{background:var(--ivory);padding:12px 14px;margin-bottom:12px}
+.box h3{font:600 13px inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+.bar{position:relative;isolation:isolate;display:flex;justify-content:space-between;gap:10px;padding:5px 8px;margin:3px 0;font-size:14px}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--stone-2);z-index:-1}
+.warn{background:#f3d9b1;border-left:4px solid var(--terra);padding:10px 14px;margin-bottom:14px;font-size:14px}
+.note{font-size:13px;opacity:.75;margin:8px 0}
+.empty{text-align:center;opacity:.6;padding:40px 0}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:var(--ink);color:var(--ivory);padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+#toast.on{opacity:1}
+.row-btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Έλαιον Ραμνούς · Επισκέψεις</h1>
+  <nav id="tabs">
+    <button data-v="vForm" class="on">Νέα</button>
+    <button data-v="vList">Λίστα (<span id="cnt">0</span>)</button>
+    <button data-v="vSum">Σύνοψη</button>
+    <button data-v="vData">Δεδομένα</button>
+  </nav>
+</header>
+
+<main>
+  <div id="warn"></div>
+
+  <section class="view on" id="vForm">
+    <div id="form"></div>
+  </section>
+
+  <section class="view" id="vList">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Αναζήτηση...">
+      <select id="fc"><option value="">Όλες οι κατηγορίες</option></select>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <section class="view" id="vSum"><div id="sum"></div></section>
+
+  <section class="view" id="vData">
+    <div class="box">
+      <h3>Εξαγωγή</h3>
+      <p class="note">Το CSV ανοίγει σε Excel ή Google Sheets. Για να μου το στείλετε, χρησιμοποιήστε το «χωρίς προσωπικά στοιχεία».</p>
+      <div class="row-btns">
+        <button class="btn" id="exCsv">CSV (πλήρες)</button>
+        <button class="btn" id="exCsvAnon">CSV χωρίς προσωπικά</button>
+        <button class="btn alt" id="exJson">Backup (JSON)</button>
+      </div>
+    </div>
+    <div class="box">
+      <h3>Επαναφορά από backup</h3>
+      <input type="file" id="imp" accept=".json,application/json">
+      <p class="note">Οι εγγραφές του αρχείου προστίθενται στις υπάρχουσες. Αν έχουν ίδιο κωδικό, αντικαθίστανται.</p>
+    </div>
+    <div class="box">
+      <h3>Προσοχή</h3>
+      <p class="note">Τα δεδομένα αποθηκεύονται <b>μόνο σε αυτή τη συσκευή και σε αυτόν τον browser</b>. Αν καθαρίσετε τα δεδομένα περιήγησης ή αλλάξετε browser, χάνονται. Κάντε backup στο τέλος κάθε μέρας επισκέψεων.</p>
+      <p class="note">Οι επαφές είναι προσωπικά δεδομένα. Καταγράψτε μόνο ό,τι σας δόθηκε για επαγγελματική επικοινωνία και μην μοιράζεστε το πλήρες αρχείο.</p>
+      <div class="row-btns"><button class="btn red sm" id="wipe">Διαγραφή όλων των δεδομένων</button></div>
+    </div>
+  </section>
+</main>
+
+<div class="bar-save" id="saveBar">
+  <button class="btn alt" id="cancel" style="display:none">Ακύρωση</button>
+  <button class="btn" id="save">Αποθήκευση επίσκεψης</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const KEY='ramnous_visits_v1', DKEY='ramnous_dirty';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=x=>{const n=parseFloat(String(x??'').replace(',','.'));return isNaN(n)?null:n};
+const todayStr=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+let data=JSON.parse(localStorage.getItem(KEY)||'[]');
+let dirty=+localStorage.getItem(DKEY)||0;
+let editId=null;
+
+const CATS=['Ξενοδοχείο / boutique μονάδα','Ενοικιαζόμενα / μικρό κατάλυμα','Ταβέρνα / ψαροταβέρνα','Εστιατόριο','Wine bar / bar','Καφέ / brunch','Delicatessen / τοπικό κατάστημα','Άλλο'];
+const AREAS=['Νέα Μάκρη','Παραλία Μαραθώνα','Σχοινιάς','Μάτι','Ραφήνα','Μαραθώνας','Γραμματικό','Άλλο'];
+const PER=['ανά εβδομάδα','ανά μήνα','ανά έτος'];
+
+const F=[
+ {sec:'Επιχείρηση'},
+ {k:'date',l:'Ημερομηνία',t:'date'},
+ {k:'name',l:'Όνομα επιχείρησης *',t:'text'},
+ {k:'cat',l:'Κατηγορία',t:'select',o:CATS},
+ {k:'area',l:'Περιοχή',t:'select',o:AREAS},
+ {k:'size',l:'Μέγεθος (αριθμός δωματίων ή θέσεων)',t:'number'},
+ {k:'months',l:'Μήνες λειτουργίας ανά έτος',t:'number'},
+ {sec:'Επαφή'},
+ {k:'contact',l:'Ονοματεπώνυμο',t:'text'},
+ {k:'role',l:'Ρόλος',t:'select',o:['Ιδιοκτήτης','Διευθυντής','Σεφ','Υπεύθυνος αγορών','Άλλο']},
+ {k:'phone',l:'Τηλέφωνο',t:'tel'},
+ {k:'email',l:'Email',t:'email'},
+ {sec:'Σημερινή προμήθεια λαδιού'},
+ {k:'supType',l:'Από πού προμηθεύονται',t:'select',o:['Χύμα / τενεκές από παραγωγό','Χονδρέμπορος','Cash & carry / σούπερ μάρκετ','Εμφιαλωμένο brand','Δικό τους λάδι','Άλλο']},
+ {k:'supName',l:'Προμηθευτής ή brand (αν λένε)',t:'text'},
+ {k:'packsBought',l:'Συσκευασίες που αγοράζουν',t:'multi',o:['Τενεκές 17 λίτρων','Τενεκές 5 λίτρων','3 λίτρα','1 λίτρο','500–750 ml','250 ml','100 ml ή μονόδοση','Άλλο']},
+ {k:'qty',l:'Κατανάλωση σε λίτρα',t:'number'},
+ {k:'per',l:'…η κατανάλωση αυτή είναι',t:'select',o:PER},
+ {k:'price',l:'Τιμή ανά λίτρο που πληρώνουν (€)',t:'number'},
+ {k:'vat',l:'Η τιμή είναι',t:'select',o:['με ΦΠΑ','χωρίς ΦΠΑ','δεν ξέρουν']},
+ {k:'split',l:'Ξεχωρίζουν λάδι κουζίνας από λάδι ωμής χρήσης;',t:'select',o:['Ναι','Όχι','Μερικώς']},
+ {sec:'Πώς το σερβίρουν'},
+ {k:'serve',l:'Τρόπος σερβιρίσματος',t:'multi',o:['Ανοιχτό μπουκάλι στο τραπέζι','Ξαναγεμιζόμενο δοχείο','Σφραγισμένο μπουκάλι','Μονόδοση','Πρωινό / μπουφέ','Μόνο στην κουζίνα','Πωλείται στο κατάστημα','Άλλο']},
+ {k:'tableBrand',l:'Τι μπουκάλι ή μάρκα είδατε στο τραπέζι',t:'text'},
+ {k:'menuLocal',l:'Έχουν ενότητα τοπικών προϊόντων στο μενού;',t:'select',o:['Ναι','Όχι']},
+ {sec:'Ενδιαφέρον για το Έλαιον Ραμνούς'},
+ {k:'accPrice',l:'Τιμή ανά λίτρο που θεωρούν λογική για τοπικό λάδι με ιστορία και ανάλυση (€)',t:'number'},
+ {k:'switch',l:'Τι θα τους έκανε να αλλάξουν προμηθευτή',t:'multi',o:['Τιμή','Σταθερή ποιότητα','Τιμολόγιο','Παράδοση','Τοπική ιστορία','Ανάλυση / ιχνηλασιμότητα','Εμφάνιση συσκευασίας','Ευελιξία ποσότητας']},
+ {k:'ourPacks',l:'Ποια συσκευασία μας θα αγόραζαν',t:'multi',o:['100 ml','250 ml','500 ml','1 λίτρο','3 λίτρα','5 λίτρα','Μονόδοση','Άλλο']},
+ {k:'ourQty',l:'Εκτιμώμενη ποσότητα που θα έπαιρναν από εμάς (λίτρα ανά έτος)',t:'number'},
+ {k:'label',l:'Προσωποποιημένη ετικέτα',t:'select',o:['Ναι','Όχι','Ίσως']},
+ {k:'order',l:'Πώς προτιμούν παραγγελία και παράδοση',t:'text'},
+ {k:'interest',l:'Συνολικό ενδιαφέρον (1 έως 5)',t:'rating'},
+ {sec:'Επόμενα βήματα'},
+ {k:'sample',l:'Δείγμα',t:'select',o:['Δόθηκε','Θα δοθεί','Δεν χρειάζεται']},
+ {k:'tasting',l:'Σχόλια για τη γεύση',t:'textarea'},
+ {k:'next',l:'Επόμενο βήμα',t:'text'},
+ {k:'nextDate',l:'Ημερομηνία επόμενου βήματος',t:'date'},
+ {k:'notes',l:'Άλλες σημειώσεις',t:'textarea'}
+];
+const FIELDS=F.filter(x=>!x.sec);
+
+function renderForm(){
+  $('#form').innerHTML=F.map(x=>{
+    if(x.sec)return `<h2>${x.sec}</h2>`;
+    let inp;
+    if(x.t==='select')inp=`<select data-k="${x.k}"><option value="">—</option>${x.o.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    else if(x.t==='multi')inp=`<div class="chips" data-k="${x.k}">${x.o.map(o=>`<label class="chip"><input type="checkbox" value="${o}"><span>${o}</span></label>`).join('')}</div>`;
+    else if(x.t==='rating')inp=`<div class="chips" data-k="${x.k}">${[1,2,3,4,5].map(n=>`<label class="chip"><input type="radio" name="r_${x.k}" value="${n}"><span>${n}</span></label>`).join('')}</div>`;
+    else if(x.t==='textarea')inp=`<textarea data-k="${x.k}"></textarea>`;
+    else inp=`<input data-k="${x.k}" type="${x.t}" ${x.t==='number'?'inputmode="decimal" step="any" min="0"':''}>`;
+    return `<div class="field"><div class="lb">${x.l}</div>${inp}</div>`;
+  }).join('');
+  resetForm();
+}
+function resetForm(){
+  editId=null;
+  $$('#form [data-k]').forEach(el=>{
+    if(el.classList.contains('chips'))$$('input',el).forEach(i=>i.checked=false);
+    else el.value='';
+  });
+  $('[data-k="date"]').value=todayStr();
+  $('[data-k="months"]').value=12;
+  $('#save').textContent='Αποθήκευση επίσκεψης';
+  $('#cancel').style.display='none';
+}
+function collect(){
+  const v={};
+  FIELDS.forEach(x=>{
+    const el=$(`#form [data-k="${x.k}"]`);
+    if(x.t==='multi')v[x.k]=$$('input:checked',el).map(i=>i.value);
+    else if(x.t==='rating'){const c=$('input:checked',el);v[x.k]=c?+c.value:''}
+    else v[x.k]=el.value.trim();
+  });
+  return v;
+}
+function fill(v){
+  FIELDS.forEach(x=>{
+    const el=$(`#form [data-k="${x.k}"]`);
+    if(x.t==='multi')$$('input',el).forEach(i=>i.checked=(v[x.k]||[]).includes(i.value));
+    else if(x.t==='rating')$$('input',el).forEach(i=>i.checked=(+i.value===+v[x.k]));
+    else el.value=v[x.k]??'';
+  });
+}
+function annual(d){
+  const q=num(d.qty); if(q===null)return null;
+  const m=num(d.months)??12;
+  if(d.per===PER[0])return q*4.3*m;
+  if(d.per===PER[1])return q*m;
+  return q;
+}
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));localStorage.setItem(DKEY,dirty);refresh()}
+function show(v){
+  $$('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  $$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('#saveBar').style.display=(v==='vForm')?'flex':'none';
+  if(v==='vSum')renderSum(); if(v==='vList')renderList();
+  scrollTo(0,0);
+}
+$$('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+$('#save').onclick=()=>{
+  const v=collect();
+  if(!v.name){toast('Συμπληρώστε το όνομα της επιχείρησης');$('[data-k="name"]').focus();return}
+  if(editId){const i=data.findIndex(d=>d.id===editId);data[i]={...data[i],...v}}
+  else data.push({id:Date.now().toString(36),...v});
+  dirty++; persist(); toast('Αποθηκεύτηκε'); resetForm(); show('vList');
+};
+$('#cancel').onclick=()=>{resetForm();show('vList')};
+
+function renderList(){
+  const q=$('#q').value.toLowerCase(), c=$('#fc').value;
+  const items=data.filter(d=>(!c||d.cat===c)&&(!q||[d.name,d.area,d.contact,d.supName].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('#list').innerHTML=items.length?items.map(d=>{
+    const a=annual(d);
+    return `<div class="item" data-id="${d.id}">
+      <button class="del" aria-label="Διαγραφή">×</button>
+      <b>${esc(d.name)}</b>
+      <small>${esc(d.cat||'—')} · ${esc(d.area||'—')} · ${esc(d.date||'')}</small>
+      <small>${d.interest?`<span class="pill">Ενδιαφέρον ${d.interest}/5</span>`:''}${a!==null?`~${Math.round(a)} λίτρα/έτος`:''}${d.price?` · ${esc(d.price)} €/λίτρο`:''}</small>
+      ${d.next?`<small>Επόμενο: ${esc(d.next)} ${esc(d.nextDate||'')}</small>`:''}
+    </div>`}).join(''):'<div class="empty">Δεν υπάρχουν καταγραφές.</div>';
+}
+$('#q').oninput=renderList; $('#fc').onchange=renderList;
+$('#list').onclick=e=>{
+  const it=e.target.closest('.item'); if(!it)return;
+  const id=it.dataset.id;
+  if(e.target.closest('.del')){
+    if(confirm('Διαγραφή αυτής της καταγραφής;')){data=data.filter(d=>d.id!==id);dirty++;persist();renderList()}
+    return;
+  }
+  const d=data.find(x=>x.id===id); fill(d); editId=id;
+  $('#save').textContent='Ενημέρωση επίσκεψης'; $('#cancel').style.display='';
+  show('vForm');
+};
+
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+const fmt=(n,dec=2)=>n===null?'—':n.toLocaleString('el-GR',{maximumFractionDigits:dec});
+function tally(key){
+  const m={};
+  data.forEach(d=>{(Array.isArray(d[key])?d[key]:[d[key]]).forEach(x=>{if(x)m[x]=(m[x]||0)+1})});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]);
+}
+function bars(title,key){
+  const t=tally(key); if(!t.length)return '';
+  const max=t[0][1];
+  return `<div class="box"><h3>${title}</h3>${t.map(([k,n])=>`<div class="bar"><i style="width:${n/max*100}%"></i><span>${esc(k)}</span><b>${n}</b></div>`).join('')}</div>`;
+}
+function renderSum(){
+  if(!data.length){$('#sum').innerHTML='<div class="empty">Η σύνοψη εμφανίζεται μετά την πρώτη καταγραφή.</div>';return}
+  const priceBy=v=>avg(data.filter(d=>d.vat===v).map(d=>num(d.price)).filter(x=>x!==null));
+  const totalAnnual=data.reduce((s,d)=>s+(annual(d)||0),0);
+  const totalOurs=data.reduce((s,d)=>s+(num(d.ourQty)||0),0);
+  const hot=data.filter(d=>d.interest>=4).length;
+  $('#sum').innerHTML=`
+   <div class="kpis">
+    <div class="kpi"><strong>${data.length}</strong><span>Επισκέψεις</span></div>
+    <div class="kpi"><strong>${hot}</strong><span>Ενδιαφέρον 4–5</span></div>
+    <div class="kpi"><strong>${fmt(Math.round(totalAnnual),0)}</strong><span>Λίτρα/έτος που καταναλώνουν</span></div>
+    <div class="kpi"><strong>${fmt(Math.round(totalOurs),0)}</strong><span>Λίτρα/έτος που θα έπαιρναν από εμάς</span></div>
+   </div>
+   <div class="box"><h3>Τιμές ανά λίτρο (€)</h3>
+    <div class="bar"><i style="width:0"></i><span>Μέση τιμή που πληρώνουν, με ΦΠΑ</span><b>${fmt(priceBy('με ΦΠΑ'))}</b></div>
+    <div class="bar"><i style="width:0"></i><span>Μέση τιμή που πληρώνουν, χωρίς ΦΠΑ</span><b>${fmt(priceBy('χωρίς ΦΠΑ'))}</b></div>
+    <div class="bar"><i style="width:0"></i><span>Μέση τιμή που θεωρούν λογική για εμάς</span><b>${fmt(avg(data.map(d=>num(d.accPrice)).filter(x=>x!==null)))}</b></div>
+    <p class="note">Οι τιμές «με» και «χωρίς» ΦΠΑ δεν αναμειγνύονται. Οι «λογικές» τιμές μπορεί να έχουν ειπωθεί με ή χωρίς ΦΠΑ, γράψτε το στις σημειώσεις.</p>
+   </div>
+   ${bars('Συσκευασίες που αγοράζουν σήμερα','packsBought')}
+   ${bars('Συσκευασίες μας που θα αγόραζαν','ourPacks')}
+   ${bars('Πώς σερβίρουν','serve')}
+   ${bars('Τι θα τους έκανε να αλλάξουν προμηθευτή','switch')}
+   ${bars('Από πού προμηθεύονται','supType')}
+   ${bars('Κατηγορίες επιχειρήσεων','cat')}
+   ${bars('Περιοχές','area')}
+   ${bars('Προσωποποιημένη ετικέτα','label')}
+   <p class="note">Η εκτιμώμενη ετήσια κατανάλωση υπολογίζεται από την ποσότητα, τη συχνότητα και τους μήνες λειτουργίας. Είναι εκτίμηση.</p>`;
+}
+
+function download(name,text,mime){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([text],{type:mime}));
+  a.download=name; document.body.append(a); a.click(); a.remove();
+}
+const PERSONAL=['contact','role','phone','email'];
+function csv(anon){
+  const cols=FIELDS.filter(c=>!(anon&&PERSONAL.includes(c.k)));
+  const head=[...cols.map(c=>c.l.replace(' *','')),'Εκτιμώμενη ετήσια κατανάλωση (λίτρα)'];
+  const rows=data.map(d=>[...cols.map(c=>Array.isArray(d[c.k])?d[c.k].join(' | '):(d[c.k]??'')),annual(d)===null?'':Math.round(annual(d))]);
+  return '\uFEFF'+[head,...rows].map(r=>r.map(x=>`"${String(x).replace(/"/g,'""').replace(/\r?\n/g,' ')}"`).join(';')).join('\r\n');
+}
+const stamp=()=>todayStr();
+const exported=()=>{dirty=0;persist()};
+$('#exCsv').onclick=()=>{download(`episkepseis_${stamp()}.csv`,csv(false),'text/csv;charset=utf-8');exported()};
+$('#exCsvAnon').onclick=()=>{download(`episkepseis_anonymo_${stamp()}.csv`,csv(true),'text/csv;charset=utf-8');exported()};
+$('#exJson').onclick=()=>{download(`episkepseis_backup_${stamp()}.json`,JSON.stringify(data,null,1),'application/json');exported()};
+$('#imp').onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const arr=JSON.parse(r.result);
+      if(!Array.isArray(arr))throw 0;
+      arr.forEach(x=>{if(!x||!x.id)return;const i=data.findIndex(d=>d.id===x.id);i>=0?data[i]=x:data.push(x)});
+      persist(); toast('Η επαναφορά ολοκληρώθηκε');
+    }catch{toast('Μη έγκυρο αρχείο')}
+    e.target.value='';
+  };
+  r.readAsText(f);
+};
+$('#wipe').onclick=()=>{
+  if(confirm('Θα διαγραφούν ΟΛΕΣ οι καταγραφές. Έχετε κάνει backup;')&&confirm('Σίγουρα;')){data=[];dirty=0;persist();toast('Διαγράφηκαν')}
+};
+
+function refresh(){
+  $('#cnt').textContent=data.length;
+  $('#warn').innerHTML=dirty>=3?`<div class="warn">Έχετε ${dirty} αλλαγές χωρίς backup. Πηγαίνετε στα «Δεδομένα» και κάντε εξαγωγή.</div>`:'';
+}
+renderForm();
+$('#fc').innerHTML+=CATS.map(c=>`<option>${c}</option>`).join('');
+refresh();
+</script>
+</body>
+</html>
