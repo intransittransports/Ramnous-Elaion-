@@ -13,19 +13,29 @@
   --stone:#E6DFD1; --stone-2:#D8CFBD; --ink:#191614; --amber:#3A2A1F;
   --terra:#A9502F; --olive:#5D6240; --ivory:#FAF7F0;
   --serif:"Noto Serif Display",Georgia,serif; --sans:"Fira Sans",system-ui,sans-serif;
+
+  /* ΜΠΟΥΚΑΛΙ (PNG με διαφανές φόντο) */
+  --blend: normal;
+  --bshadow: drop-shadow(0 18px 20px rgba(0,0,0,.25));
+
+  --hh:112px;             /* ύψος μπάρας στην κορυφή */
 }
+html.scrolled{--hh:84px}  /* ύψος μπάρας μετά το scroll */
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);font-weight:300;background:var(--stone);color:var(--ink);line-height:1.7}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-section,footer{scroll-margin-top:96px}
+img[src*="bottle"]{mix-blend-mode:var(--blend)}
+section,footer{scroll-margin-top:100px}
 .wrap{width:min(860px,88%);margin:0 auto}
 
-/* ---------- Header ---------- */
-header{position:fixed;inset:0 0 auto 0;height:92px;z-index:50;display:flex;align-items:center;
-  justify-content:space-between;padding:0 32px;transition:background .3s}
-header.scrolled{background:rgba(230,223,209,.94);backdrop-filter:blur(6px)}
+/* ---------- Header (σταθερή μπάρα) ---------- */
+header{position:fixed;inset:0 0 auto 0;height:var(--hh);z-index:50;display:flex;align-items:center;
+  justify-content:space-between;padding:0 40px;background:transparent;border-bottom:1px solid transparent;
+  transition:background .3s,border-color .3s,box-shadow .3s,height .3s}
+header.scrolled{background:var(--stone);border-bottom-color:rgba(25,22,20,.2);box-shadow:0 3px 14px rgba(25,22,20,.1)}
 .icon-btn{background:none;border:1px solid transparent;cursor:pointer;font:500 12px var(--sans);
   letter-spacing:.18em;text-transform:uppercase;display:flex;align-items:center;gap:10px;padding:8px;color:var(--ink)}
 .icon-btn:hover{border-color:var(--ink)}
@@ -33,11 +43,13 @@ header.scrolled{background:rgba(230,223,209,.94);backdrop-filter:blur(6px)}
 .burger::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:2px solid var(--ink)}
 .count{background:var(--ink);color:var(--ivory);border-radius:50%;width:18px;height:18px;font-size:10px;
   display:grid;place-items:center;letter-spacing:0}
-.logo{position:absolute;left:50%;top:6px;transform:translateX(-50%);width:92px;height:92px}
+.logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:calc(var(--hh) - 18px);height:calc(var(--hh) - 18px);transition:width .3s,height .3s}
 .logo svg{width:100%;height:100%}
-nav.menu{position:fixed;top:92px;left:0;right:0;background:#000;z-index:49;display:flex;flex-wrap:wrap;justify-content:center;
-  gap:12px 34px;padding:16px;transform:translateY(-250%);transition:transform .4s}
-nav.menu.open{transform:none}
+nav.menu{position:fixed;top:var(--hh);left:0;right:0;background:#000;z-index:40;display:flex;flex-wrap:wrap;justify-content:center;
+  gap:12px 34px;padding:16px;transform:translateY(-100%);opacity:0;visibility:hidden;
+  transition:transform .35s,opacity .25s,visibility 0s .35s}
+nav.menu.open{transform:none;opacity:1;visibility:visible;transition:transform .35s,opacity .25s}
 nav.menu a{color:var(--ivory);font-size:16px;letter-spacing:.04em}
 nav.menu a:hover{color:#e0a98d}
 
@@ -58,13 +70,13 @@ nav.menu a:hover{color:#e0a98d}
 .note{font-size:11px;opacity:.55;margin-top:24px}
 
 /* ---------- Hero ---------- */
-.hero{min-height:100vh;padding-top:170px;background:linear-gradient(#c6d1d3 0%,#dfe1da 55%,#ebe3d2 100%);overflow:hidden}
+.hero{min-height:100vh;padding-top:calc(var(--hh) + 70px);background:linear-gradient(#c6d1d3 0%,#dfe1da 55%,#ebe3d2 100%);overflow:hidden}
 .hero h1{font:300 clamp(34px,5vw,56px)/1.1 var(--serif);max-width:11ch;color:var(--ink)}
 .hero .link-arrow{margin-top:18px}
 .scene{position:relative;height:560px;margin-top:30px}
 .scene svg.land{position:absolute;left:0;bottom:0;width:100%;height:340px}
-.scene .bottle{position:absolute;left:61%;top:0;height:420px;width:auto;mix-blend-mode:multiply;
-  filter:drop-shadow(0 18px 20px rgba(0,0,0,.25));will-change:transform}
+.scene .bottle{position:absolute;left:61%;top:0;height:420px;width:auto;
+  filter:var(--bshadow);will-change:transform}
 .clouds{position:absolute;inset:0;pointer-events:none}
 
 /* ---------- Slider ---------- */
@@ -73,7 +85,7 @@ nav.menu a:hover{color:#e0a98d}
 .slide.active{display:grid;animation:fade .7s}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1}}
 .slide .art{display:grid;place-items:center;height:380px;position:relative}
-.slide .art img{height:380px;mix-blend-mode:multiply;transform:rotate(-18deg)}
+.slide .art img{height:380px;transform:rotate(-18deg)}
 .slide h2{font:300 32px/1.2 var(--serif);margin-bottom:12px}
 .slide p{max-width:42ch;margin-bottom:24px}
 .dots{display:flex;gap:8px;margin-top:30px}
@@ -140,7 +152,7 @@ nav.menu a:hover{color:#e0a98d}
 /* ---------- Shop ---------- */
 .shop{padding:100px 0;background:var(--stone-2)}
 .product{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
-.product .gallery{background:#fff;display:grid;place-items:center;padding:30px 10px;position:relative}
+.product .gallery{background:transparent;display:grid;place-items:center;padding:30px 10px;position:relative}
 .product .gallery img{height:520px;width:auto}
 .badge{position:absolute;top:14px;left:14px;background:var(--olive);color:var(--ivory);font:500 12px var(--sans);
   letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:30px}
@@ -148,47 +160,65 @@ nav.menu a:hover{color:#e0a98d}
 .price{font:400 26px var(--serif);margin-bottom:16px}
 .product ul.specs{list-style:none;margin:18px 0 24px;font-size:15px}
 .product ul.specs li{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-bottom:1px solid rgba(25,22,20,.18)}
-.product ul.specs b{font-weight:500}
+.product ul.specs b{font-weight:500;text-align:right}
 .buy{display:flex;gap:12px;align-items:stretch}
 .buy input{width:70px;border:1px solid var(--ink);background:var(--ivory);font:400 16px var(--sans);padding:8px;text-align:center}
 .buy .btn{background:var(--ink);color:var(--ivory)}
 .buy .btn:hover{background:#000}
 
-/* ---------- Pros ---------- */
-.pros{background:var(--stone);padding:90px 0;text-align:center}
-.pros h2{font:300 34px/1.2 var(--serif);margin:14px 0}
-.pros-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:44px 0;text-align:left}
-.pros-grid div{border-top:2px solid var(--terra);padding-top:14px}
-.pros-grid h3{font:500 15px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
-.pros-grid p{font-size:15px}
+/* ---------- Analysis ---------- */
+.analysis{padding:90px 0;background:var(--stone)}
+.analysis h2{font:300 34px/1.2 var(--serif);margin:10px 0 18px}
+table.lab{width:100%;border-collapse:collapse;margin:26px 0;font-size:15px}
+table.lab th,table.lab td{text-align:left;padding:12px 10px;border-bottom:1px solid rgba(25,22,20,.18)}
+table.lab th{font:500 12px var(--sans);letter-spacing:.16em;text-transform:uppercase}
+table.lab td:nth-child(2){font:400 17px var(--serif);color:var(--terra)}
+table.lab td:nth-child(3){opacity:.65;font-size:13px}
+.lab-meta{font-size:13px;opacity:.7}
 
-/* ---------- Subscription ---------- */
-.member{background:#1b1816;color:var(--ivory);padding:90px 0}
+/* ---------- Hospitality ---------- */
+.hosp{background:var(--stone-2);padding:100px 0}
+.hosp h2{font:300 34px/1.2 var(--serif);margin:10px 0 18px}
+.hosp h3{font:500 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px}
+.hosp .lead{font-size:17px;margin-bottom:18px}
+.offer{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin:36px 0}
+.offer div{border-top:2px solid var(--terra);padding-top:14px;font-size:15px}
+.steps{list-style:none;counter-reset:s;margin:30px 0}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 54px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-4px;width:36px;height:36px;border:1px solid var(--terra);
+  border-radius:50%;display:grid;place-items:center;font:400 16px var(--serif);color:var(--terra)}
+
+/* ---------- Subscription (Ανάθημα) ---------- */
+.member{background:#EFE9DC;color:var(--ink);padding:90px 0}
 .member .split{grid-template-columns:.9fr 1.1fr}
-.crest{display:grid;place-items:center;background:var(--stone);padding:24px}
-.crest img{height:340px;mix-blend-mode:multiply}
+.crest{display:grid;place-items:center;background:transparent;padding:24px}
+.crest img{height:340px;filter:var(--bshadow)}
 .member h2{font:400 34px var(--serif);margin-bottom:12px}
 .member ul{list-style:none;margin-bottom:24px}
-.member li::before{content:"— ";color:#e0a98d}
+.member li{padding:4px 0}
+.member li::before{content:"— ";color:var(--terra)}
 
 /* ---------- Contact / footer ---------- */
-.contact{padding:90px 0 40px;background:var(--stone-2)}
+.contact{padding:90px 0 40px;background:var(--stone)}
 .contact h2{font:300 34px/1.2 var(--serif);margin:10px 0 24px}
 form.cform{display:grid;gap:14px;max-width:560px}
 form.cform label{font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase}
 form.cform input,form.cform textarea,form.cform select{width:100%;border:1px solid rgba(25,22,20,.4);background:var(--ivory);
   padding:10px 12px;font:300 15px var(--sans);color:var(--ink)}
 form.cform textarea{min-height:120px}
-footer{padding:60px 0 30px;font-size:14px}
+footer{padding:60px 0 30px;font-size:14px;background:var(--stone-2)}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
 .fine{display:flex;justify-content:space-between;margin-top:46px;font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
 
 @media(max-width:760px){
+  :root{--hh:84px}
+  html.scrolled{--hh:68px}
+  .hero{padding-top:calc(var(--hh) + 40px)}
   header{padding:0 14px}.icon-btn span.t{display:none}
   nav.menu{flex-direction:column;gap:14px;text-align:center}
-  .slide,.split,.member .split,.pros-grid,.cols,.product{grid-template-columns:1fr}
-  .cards{grid-template-columns:1fr}
+  .slide,.split,.member .split,.cols,.product{grid-template-columns:1fr}
+  .cards,.offer{grid-template-columns:1fr}
   .vessel-grid,.facts,.varieties{grid-template-columns:1fr 1fr}
   .scene .bottle{left:50%;height:320px}.qnav.prev{left:-30px}.qnav.next{right:-30px}
   .product .gallery img{height:400px}
@@ -206,8 +236,8 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
     <!-- Προσωρινό λογότυπο: αντικαταστήστε με το δικό σας SVG/PNG -->
     <svg viewBox="0 0 200 200">
       <defs><path id="c" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs>
-      <text font-family="Noto Serif Display,serif" font-size="25" letter-spacing="5" fill="#191614" font-weight="500">
-        <textPath href="#c" startOffset="0">ΕΛΑΙΟΝ ΡΑΜΝΟΥΣ · ΑΤΤΙΚΗ ·</textPath>
+      <text font-family="Noto Serif Display,serif" font-size="21" fill="#191614" font-weight="500" transform="rotate(-14 100 100)">
+        <textPath href="#c" textLength="455" lengthAdjust="spacing">ΕΛΑΙΟΝ ΡΑΜΝΟΥΣ · ΑΤΤΙΚΗ ·</textPath>
       </text>
       <g stroke="#191614" fill="#191614" stroke-width="3" stroke-linecap="round">
         <path d="M100 150 V55" fill="none"/>
@@ -229,8 +259,9 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
   <a href="#ramnous">Ραμνούς</a>
   <a href="#groves">Οι Ελαιώνες</a>
   <a href="#shop">Κατάστημα</a>
+  <a href="#analysis">Ανάλυση</a>
+  <a href="#filoxenia">Φιλοξενία</a>
   <a href="#member">Ανάθημα</a>
-  <a href="#pros">Για Επαγγελματίες</a>
   <a href="#contact">Επικοινωνία</a>
 </nav>
 
@@ -245,13 +276,13 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
         <g fill="#fff" opacity=".5"><ellipse cx="120" cy="230" rx="130" ry="30"/><ellipse cx="200" cy="215" rx="90" ry="26"/>
         <ellipse cx="720" cy="140" rx="140" ry="28"/></g>
       </svg>
-      <!-- Τοπίο: αντικαταστήστε με φωτογραφία Ραμνούντα / ελαιώνων -->
+      <!-- Τοπίο: αντικαταστήστε με φωτογραφία (π.χ. drone) των ελαιώνων / Ραμνούντα -->
       <svg class="land" viewBox="0 0 860 340" preserveAspectRatio="none" id="land">
         <path d="M0 160 L90 110 L190 140 L300 70 L420 150 L540 100 L680 150 L780 120 L860 160 V340 H0Z" fill="#7d8869"/>
         <path d="M0 220 Q150 150 300 210 T620 200 T860 190 V340 H0Z" fill="#5d6240"/>
         <path d="M0 280 Q200 230 420 275 T860 260 V340 H0Z" fill="#3d4129"/>
       </svg>
-      <img class="bottle" id="bottle" src="bottle.PNG" alt="Έλαιον Ραμνούς 500ml">
+      <img class="bottle" id="bottle" src="bottle.png" alt="Έλαιον Ραμνούς 500ml">
     </div>
   </div>
 </section>
@@ -260,7 +291,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
 <section class="slider" id="secrets">
   <div class="wrap">
     <div class="slide active">
-      <div class="art"><img src="bottle.PNG" alt=""></div>
+      <div class="art"><img src="bottle.png" alt=""></div>
       <div>
         <h2>Τα μυστικά μας</h2>
         <p>Ελαιώνες 40 ετών στο Γραμματικό, στην Ανατολική Αττική, με ποικιλίες Μεγαρίτικη, Μανάκι, Αμφίσσης και Λαδοελιά. [Συμπληρώστε τρόπο καλλιέργειας και συγκομιδής.]</p>
@@ -268,7 +299,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
       </div>
     </div>
     <div class="slide">
-      <div class="art"><img src="bottle.PNG" alt=""></div>
+      <div class="art"><img src="bottle.png" alt=""></div>
       <div>
         <h2>Το μέτρο της Νέμεσης</h2>
         <p>Στον Ραμνούντα λατρευόταν η Νέμεσις, θεά του μέτρου και της δίκαιης αναλογίας. Ένα κουταλάκι κάθε πρωί, με μέτρο.</p>
@@ -276,7 +307,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
       </div>
     </div>
     <div class="slide">
-      <div class="art"><img src="bottle.PNG" alt=""></div>
+      <div class="art"><img src="bottle.png" alt=""></div>
       <div>
         <h2>Γραφή από τον Ραμνούντα</h2>
         <p>Η επιγραφική γραμματοσειρά του μπουκαλιού προέκυψε από έρευνα σε επιγραφές του Αρχαιολογικού και του Επιγραφικού Μουσείου Αθηνών.</p>
@@ -299,7 +330,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
     <button class="qnav prev" aria-label="Προηγούμενο">‹</button>
     <button class="qnav next" aria-label="Επόμενο">›</button>
   </div>
-  <a class="btn" href="#contact">Πες τη γνώμη σου <span class="arrow">→</span></a>
+  <a class="btn" style="color:var(--ink)" href="#contact">Πες τη γνώμη σου <span class="arrow">→</span></a>
   <p class="note">Τα σχόλια είναι placeholders. Αντικαταστήστε τα με πραγματικά.</p>
 </section>
 
@@ -371,7 +402,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
 <!-- ======= ΤΟ ΣΧΕΔΙΟ ======= -->
 <section class="design" id="design">
   <div class="wrap split">
-    <div style="text-align:center"><img src="bottle.PNG" alt="Μπουκάλι Έλαιον Ραμνούς" style="height:420px;margin:auto;mix-blend-mode:multiply"></div>
+    <div style="text-align:center"><img src="bottle.png" alt="Μπουκάλι Έλαιον Ραμνούς" style="height:420px;margin:auto"></div>
     <div>
       <div class="eyebrow">Το σχέδιο · η γραφή</div>
       <div class="vline" style="margin-left:0"></div>
@@ -404,7 +435,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
       <div>Αμφίσσης<small>[ποσοστό %]</small></div>
       <div>Λαδοελιά<small>[ποσοστό %]</small></div>
     </div>
-    <p class="note">Συμπληρώστε ποσοστά ποικιλιών, στρέμματα, σύστημα καλλιέργειας και τρόπο συγκομιδής.</p>
+    <p class="note">Συμπληρώστε αριθμό δέντρων, ποσοστά ποικιλιών, σύστημα καλλιέργειας και τρόπο συγκομιδής.</p>
   </div>
 </section>
 
@@ -415,7 +446,7 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
     <div>
       <h2>Φτιαγμένο με σεβασμό στον τόπο</h2>
       <p>[Το δικό σας story εδώ: από πότε έχετε τους ελαιώνες, πώς ήταν οι συγκομιδές στην οικογένεια, γιατί φτιάξατε το brand, γιατί ο Ραμνούς.]</p>
-      <p>Το Έλαιον Ραμνούς φιλοδοξεί να ενώσει μικρούς παραγωγούς της περιοχής σε ένα κοινό πρότυπο ποιότητας.</p>
+      <p>Το όνομα «Έλαιον Ραμνούς» είναι τοπωνύμιο και όχι επώνυμο. Το διαλέξαμε ώστε να χωράει τον τόπο και όχι μόνο μία οικογένεια.</p>
       <a class="btn" href="#shop">Γεύσου το <span class="arrow">→</span></a>
     </div>
   </div>
@@ -428,18 +459,18 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
     <div class="vline"></div>
     <div class="product">
       <div class="gallery">
-        <span class="badge">Σοδειά 2025</span>
-        <img src="bottle.PNG" alt="Έλαιον Ραμνούς 500ml" style="mix-blend-mode:multiply">
+        <span class="badge">Σοδειά 2026</span>
+        <img src="bottle.png" alt="Έλαιον Ραμνούς 500ml">
       </div>
       <div>
         <h2>Έλαιον Ραμνούς 500 ml</h2>
         <div class="price">[ΧΧ,00 €]</div>
-        <p>Εξαιρετικό παρθένο ελαιόλαδο από ελαιώνες του Γραμματικού. [Σύντομη περιγραφή γεύσης: π.χ. φρέσκο, πράσινο, με νότες…]</p>
+        <p>Εξαιρετικό παρθένο ελαιόλαδο από ελαιώνες του Γραμματικού. [Σύντομη περιγραφή γεύσης, μετά την οργανοληπτική αξιολόγηση.]</p>
         <ul class="specs">
           <li><span>Ποικιλίες</span><b>Μεγαρίτικη, Μανάκι, Αμφίσσης, Λαδοελιά</b></li>
           <li><span>Οξύτητα</span><b>[ΧΧ]%</b></li>
           <li><span>Πολυφαινόλες</span><b>[ΧΧΧ] mg/kg</b></li>
-          <li><span>Σοδειά</span><b>[Έτος]</b></li>
+          <li><span>Σοδειά</span><b>2026</b></li>
           <li><span>Αριθμός μπουκαλιού</span><b>[ΧΧΧ / ΧΧΧΧ]</b></li>
         </ul>
         <div class="buy">
@@ -452,24 +483,57 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
   </div>
 </section>
 
-<!-- ======= PROS ======= -->
-<section class="pros" id="pros">
+<!-- ======= ΑΝΑΛΥΣΗ ======= -->
+<section class="analysis" id="analysis">
   <div class="wrap">
-    <div class="eyebrow">Για ξενοδοχεία και εστίαση</div>
-    <h2>Το λάδι της περιοχής, στο τραπέζι των επισκεπτών σας</h2>
-    <div class="pros-grid">
-      <div><h3>Ειδικές συσκευασίες</h3><p>Μπουκάλια για δωμάτια, τραπέζια και δώρα.</p></div>
-      <div><h3>Τιμές χονδρικής</h3><p>Προσφορά ανάλογα με την ποσότητα και τη συχνότητα.</p></div>
-      <div><h3>Ιχνηλασιμότητα</h3><p>Κάθε παρτίδα με στοιχεία ελαιώνα και ανάλυση.</p></div>
-    </div>
-    <a class="btn" href="#contact">Ζήτησε προσφορά <span class="arrow">→</span></a>
+    <div class="eyebrow">Εργαστηριακή ανάλυση · Σοδειά 2026</div>
+    <div class="vline" style="margin-left:0"></div>
+    <h2>Τα νούμερα του λαδιού μας</h2>
+    <p>Κάθε παρτίδα αναλύεται σε εργαστήριο. Δείτε τα αποτελέσματα της τρέχουσας σοδειάς.</p>
+    <table class="lab">
+      <tr><th>Παράμετρος</th><th>Αποτέλεσμα</th><th>Όριο εξαιρετικού παρθένου</th></tr>
+      <tr><td>Οξύτητα (% ελαϊκό οξύ)</td><td>[ΧΧ]</td><td>≤ 0,8</td></tr>
+      <tr><td>Αριθμός υπεροξειδίων (meq O₂/kg)</td><td>[ΧΧ]</td><td>≤ 20</td></tr>
+      <tr><td>K232</td><td>[ΧΧ]</td><td>≤ 2,50</td></tr>
+      <tr><td>K270</td><td>[ΧΧ]</td><td>≤ 0,22</td></tr>
+      <tr><td>ΔK</td><td>[ΧΧ]</td><td>≤ 0,01</td></tr>
+      <tr><td>Συνολικές φαινόλες (mg/kg)</td><td>[ΧΧΧ]</td><td>—</td></tr>
+      <tr><td>Οργανοληπτική αξιολόγηση</td><td>[Φρουτώδες Χ,Χ]</td><td>Διάμεσος ελαττωμάτων = 0</td></tr>
+    </table>
+    <p class="lab-meta">Εργαστήριο: [όνομα] · Ημερομηνία: [ΗΗ/ΜΜ/ΕΕΕΕ] · Παρτίδα: [κωδικός] · <a href="#" style="text-decoration:underline">Κατέβασε το πιστοποιητικό (PDF)</a></p>
   </div>
 </section>
 
-<!-- ======= MEMBER ======= -->
+<!-- ======= ΦΙΛΟΞΕΝΙΑ ======= -->
+<section class="hosp" id="filoxenia">
+  <div class="wrap">
+    <div class="eyebrow">Για μικρές και μεσαίες επιχειρήσεις φιλοξενίας και εστίασης</div>
+    <div class="vline" style="margin-left:0"></div>
+    <h2>Το λάδι του τόπου στο τραπέζι της φιλοξενίας</h2>
+    <p class="lead">Οι επισκέπτες της Νέας Μάκρης, του Ματιού, της Ραφήνας και του Σχοινιά ζητούν αυθεντικές τοπικές γεύσεις. Το Έλαιον Ραμνούς τους δίνει λάδι από ελαιώνες του Γραμματικού και μια ιστορία που αξίζει να ειπωθεί στο τραπέζι.</p>
+
+    <div class="offer">
+      <div><h3>Η ιστορία του τόπου</h3>Ένας αρχαίος δήμος, μια θεά του μέτρου και ένα μπουκάλι με αττική αγγειογραφία. Υλικό για το μενού και για τη συζήτηση με τον επισκέπτη.</div>
+      <div><h3>Ιχνηλασιμότητα</h3>Κάθε παρτίδα έχει στοιχεία ελαιώνα και εργαστηριακή ανάλυση. [QR στην ετικέτα: προς υλοποίηση.]</div>
+      <div><h3>Συσκευασίες για επαγγελματίες</h3>[Μεγέθη και τιμές χονδρικής: προς συμπλήρωση.]</div>
+      <div><h3>Η δική σας ετικέτα</h3>Προαιρετικά, με το όνομα της επιχείρησής σας δίπλα στο δικό μας. [Ελάχιστη ποσότητα: προς συμπλήρωση.]</div>
+      <div><h3>Τιμολόγηση και παράδοση</h3>Τιμολόγιο, παράδοση στην περιοχή της Ανατολικής Αττικής και σταθερές τιμές για όλη τη σοδειά. [Ελάχιστη παραγγελία και κόστος αποστολής: προς συμπλήρωση.]</div>
+    </div>
+
+    <h3>Πώς δουλεύουμε</h3>
+    <ol class="steps">
+      <li><b>Δείγμα και γευστική δοκιμή.</b> Σας στέλνουμε ή σας επισκεπτόμαστε.</li>
+      <li><b>Κράτηση σοδειάς.</b> Δηλώνετε την ποσότητα που χρειάζεστε. Η παραγωγή είναι περιορισμένη και μοιράζεται με σειρά αιτήσεων.</li>
+      <li><b>Παράδοση και ένδειξη.</b> Παραλαβή του λαδιού και αυτοκόλλητο «Σερβίρουμε Έλαιον Ραμνούς» για την είσοδο ή το μενού σας.</li>
+    </ol>
+    <a class="btn" href="#contact">Ζήτησε δείγμα και προσφορά <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- ======= ΑΝΑΘΗΜΑ (ΣΥΝΔΡΟΜΗ) ======= -->
 <section class="member" id="member">
   <div class="wrap split">
-    <div class="crest"><img src="bottle.PNG" alt="Έλαιον Ραμνούς"></div>
+    <div class="crest"><img src="bottle.png" alt="Έλαιον Ραμνούς"></div>
     <div>
       <h2>Γίνε μέλος του «Αναθήματος»</h2>
       <ul>
@@ -493,6 +557,9 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
       <div><label for="e">Email</label><input id="e" type="email" required></div>
       <div><label for="t">Θέμα</label>
         <select id="t"><option>Γενική ερώτηση</option><option>Προσφορά για επιχείρηση</option><option>Συνδρομή «Ανάθημα»</option><option>Επίσκεψη στους ελαιώνες</option></select></div>
+      <div><label for="biz">Επιχείρηση (προαιρετικά)</label><input id="biz" placeholder="π.χ. Ξενοδοχείο, εστιατόριο, καφέ"></div>
+      <div><label for="qtyReq">Εκτιμώμενη ετήσια ποσότητα (προαιρετικά)</label>
+        <select id="qtyReq"><option>—</option><option>Έως 20 μπουκάλια</option><option>20–100 μπουκάλια</option><option>100–500 μπουκάλια</option><option>Πάνω από 500</option></select></div>
       <div><label for="m">Μήνυμα</label><textarea id="m"></textarea></div>
       <div><button class="btn" type="submit">Αποστολή <span class="arrow">→</span></button></div>
     </form>
@@ -503,14 +570,14 @@ footer h4{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><h4>Επικοινωνία</h4><p>Τ: [τηλέφωνο]<br>E: [email]</p></div>
+      <div><h4>Επικοινωνία</h4><p>Τ: [τηλέφωνο]<br>E: [info@elaionramnous.com]</p></div>
       <div><h4>Περιοχή</h4><p>Γραμματικό<br>Ανατολική Αττική</p></div>
       <div><h4>Βρες μας</h4><p>Facebook · Instagram</p></div>
     </div>
     <div class="fine">
       <span>Όροι · Απόρρητο · Επιστροφές</span>
       <a href="#home">Επιστροφή πάνω</a>
-      <span>ΕΛΑΙΟΝ ΡΑΜΝΟΥΣ © 2025</span>
+      <span>ΕΛΑΙΟΝ ΡΑΜΝΟΥΣ © 2026</span>
     </div>
   </div>
 </footer>
@@ -520,19 +587,25 @@ const $=(s,c=document)=>c.querySelector(s), $$=(s,c=document)=>[...c.querySelect
 
 // Menu
 const burger=$('#burger'), menu=$('#menu');
-burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
-$$('#menu a').forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+const setMenu=o=>{menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o)};
+burger.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains('open'))};
+$$('#menu a').forEach(a=>a.onclick=()=>setMenu(false));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
-// Header + parallax
+// Header (σταθερή μπάρα) + parallax
 const hdr=$('#hdr'), bottle=$('#bottle'), land=$('#land'), clouds=$('#clouds');
-addEventListener('scroll',()=>{
-  const y=scrollY; hdr.classList.toggle('scrolled',y>40);
+function onScroll(){
+  const y=scrollY, s=y>40;
+  hdr.classList.toggle('scrolled',s);
+  document.documentElement.classList.toggle('scrolled',s);
   if(y<1200){
     bottle.style.transform=`translateY(${y*.22}px)`;
     land.style.transform=`translateY(${y*.05}px)`;
     clouds.style.transform=`translateX(${y*.08}px)`;
   }
-},{passive:true});
+}
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 // Slider
 const slides=$$('.slide'), dots=$('#dots'); let i=0,t;
