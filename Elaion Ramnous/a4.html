@@ -20,8 +20,8 @@ body{background:#777;font-family:var(--sans);font-weight:300;color:var(--ink);li
 .top .sub{font:400 8pt var(--sans);letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-top:2mm}
 
 .hero{display:grid;grid-template-columns:62mm 1fr;gap:10mm;padding:10mm 14mm 6mm;align-items:center}
-.bottle{background:#fff;height:92mm;display:grid;place-items:center}
-.bottle img{height:86mm;width:auto}
+.bottle{height:92mm;display:grid;place-items:center}
+.bottle img{height:88mm;width:auto;filter:drop-shadow(0 3mm 3mm rgba(0,0,0,.25))}
 .hero h1{font:300 24pt/1.12 var(--serif);margin-bottom:4mm}
 .hero p{margin-bottom:3mm;font-size:10pt}
 .hero .ph{font-size:9pt;opacity:.75}
@@ -43,6 +43,8 @@ td,th{text-align:left;padding:1.4mm 1mm;border-bottom:.2mm solid rgba(25,22,20,.
 th{font:500 7pt var(--sans);letter-spacing:.12em;text-transform:uppercase}
 td:nth-child(2){font-family:var(--serif);color:var(--terra)}
 .small{font-size:7.5pt;opacity:.7;margin-top:1.5mm}
+.proc{font-size:8.5pt;margin-top:2.5mm}
+.proc b{font:500 7pt var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--terra)}
 
 .steps{list-style:none;counter-reset:n;font-size:9pt}
 .steps li{counter-increment:n;position:relative;padding-left:8mm;margin-bottom:2.2mm}
@@ -70,35 +72,37 @@ td:nth-child(2){font-family:var(--serif);color:var(--terra)}
     <div>
       <h1>Το λάδι του τόπου, στο τραπέζι της φιλοξενίας σας</h1>
       <p>Ο Ραμνούς ήταν αρχαίος αττικός δήμος, με ιερό της Νέμεσης, θεάς του μέτρου. Από τον τόπο αυτό πήρε το όνομά του το λάδι μας, και από την αττική αγγειογραφία το σχέδιο του μπουκαλιού.</p>
-      <p>Προέρχεται από οικογενειακούς ελαιώνες 40 ετών στο Γραμματικό, και κάθε παρτίδα συνοδεύεται από εργαστηριακή ανάλυση.</p>
-      <p class="ph">[Προαιρετικά: μία πρόταση για τη γεύση, μετά τη νέα ανάλυση και οργανοληπτική αξιολόγηση.]</p>
+      <p>Προέρχεται από οικογενειακούς ελαιώνες 40 ετών στο Γραμματικό, και κάθε σοδειά συνοδεύεται από εργαστηριακή ανάλυση.</p>
+      <p class="ph">[Προαιρετικά: μία πρόταση για τη γεύση, μετά την οργανοληπτική αξιολόγηση.]</p>
     </div>
   </div>
 
   <div class="facts">
     <div><strong>1980–84</strong><span>Έτη φύτευσης</span></div>
-    <div><strong>[ΧΧΧ]</strong><span>Ελαιόδεντρα</span></div>
+    <div><strong>500</strong><span>Ελαιόδεντρα</span></div>
     <div><strong>4</strong><span>Ποικιλίες</span></div>
     <div><strong>2026</strong><span>Σοδειά</span></div>
   </div>
 
   <div class="row">
     <div>
-      <h2 class="s">Ποικιλίες και τόπος</h2>
+      <h2 class="s">Ποικιλίες, τόπος και παραγωγή</h2>
       <p style="font-size:9pt">Μεγαρίτικη · Μανάκι · Αμφίσσης · Λαδοελιά.<br>
       Πεδινά και λοφώδη τμήματα, στα ~300 μ. υψόμετρο, περίπου 3 χλμ. από τη θάλασσα.</p>
-      <p class="small">[Συμπληρώστε τρόπο συγκομιδής και σύνθλιψης.]</p>
+      <p class="proc"><b>Συγκομιδή</b> με το χέρι από την οικογένεια, με χτένες και ραβδισμό, σε δίχτυα, με διπλό καθαρισμό των φύλλων.</p>
+      <p class="proc"><b>Παραγωγή</b> ξεχωριστή άλεση στο Ελαιοτριβείο Μαραθών, με εκχύλιση σε φυγοκέντριση και χαμηλή θερμοκρασία.</p>
     </div>
     <div>
       <h2 class="s">Ανάλυση σοδειάς 2026</h2>
       <table>
         <tr><th>Παράμετρος</th><th>Αποτέλεσμα</th></tr>
-        <tr><td>Οξύτητα (%)</td><td>[ΧΧ]</td></tr>
-        <tr><td>Υπεροξείδια (meq O₂/kg)</td><td>[ΧΧ]</td></tr>
-        <tr><td>Συνολικές φαινόλες (mg/kg)</td><td>[ΧΧΧ]</td></tr>
-        <tr><td>Οργανοληπτική αξιολόγηση</td><td>[ΧΧ]</td></tr>
+        <tr><td>Οξύτητα (% ελαϊκό οξύ)</td><td>0,26</td></tr>
+        <tr><td>Υπεροξείδια (meq O₂/kg)</td><td>9,0</td></tr>
+        <tr><td>K232</td><td>1,70</td></tr>
+        <tr><td>K270</td><td>0,12</td></tr>
+        <tr><td>ΔK</td><td>0,00</td></tr>
       </table>
-      <p class="small">Εργαστήριο: [όνομα] · Παρτίδα: [κωδικός]</p>
+      <p class="small">Χημική ανάλυση εντός των ορίων του εξαιρετικού παρθένου (ΕΕ 61/2011) · Oenolysis, 22/12/2026 · Κωδ. ανάλυσης 0126L001 · Παρτίδα: [κωδικός]</p>
     </div>
   </div>
 
@@ -107,7 +111,7 @@ td:nth-child(2){font-family:var(--serif);color:var(--terra)}
       <h2 class="s">Τι προσφέρουμε στην επιχείρησή σας</h2>
       <div class="three">
         <div><b>Ιστορία για τον πελάτη σας</b>Ένας αρχαίος δήμος και μια θεά του μέτρου, για το μενού και για τη συζήτηση στο τραπέζι.</div>
-        <div><b>Ιχνηλασιμότητα</b>Ελαιώνας, παρτίδα και ανάλυση ανά σοδειά. [QR στην ετικέτα: προς υλοποίηση.]</div>
+        <div><b>Ιχνηλασιμότητα</b>Κάθε σοδειά ελαιοποιείται χωριστά και συνοδεύεται από εργαστηριακή ανάλυση. [QR στην ετικέτα: προς υλοποίηση.]</div>
         <div><b>Συσκευασίες και τιμολόγηση</b>[Μεγέθη και τιμές χονδρικής: θα οριστούν μετά τις επισκέψεις.] Τιμολόγιο και παράδοση στην περιοχή.</div>
       </div>
     </div>
@@ -129,12 +133,12 @@ td:nth-child(2){font-family:var(--serif);color:var(--terra)}
       <h3>Ας το δοκιμάσουμε μαζί</h3>
       <p>[Ονοματεπώνυμο]<br>
       Τ: [τηλέφωνο] · E: [email]<br>
-      [domain, π.χ. elaionramnous.gr]<br>
+      [domain]<br>
       Γραμματικό, Ανατολική Αττική</p>
     </div>
     <div class="qr">[QR προς το site]</div>
   </div>
-  <div class="legal">[Επωνυμία εταιρείας · ΑΦΜ · ΔΟΥ · Αρ. ΓΕΜΗ] · Οι ενδείξεις και τα στοιχεία ανάλυσης αναφέρονται στην τρέχουσα σοδειά.</div>
+  <div class="legal">[Επωνυμία εταιρείας · ΑΦΜ · ΔΟΥ · Αρ. ΓΕΜΗ] · Τα στοιχεία ανάλυσης αναφέρονται στην τρέχουσα σοδειά.</div>
 
 </div>
 </body>
